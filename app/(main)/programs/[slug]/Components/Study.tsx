@@ -708,7 +708,7 @@ import PayButton from "@/components/ui/Buttons/PayButton"
 
       <div className="relative flex w-full flex-col gap-3 md:w-auto md:min-w-[260px]">
 
-        <PayButton programId={programId} />
+        <PayButton programId={programId} promoCode={null} />
 
         <LoadingLink
           href="/bid"
