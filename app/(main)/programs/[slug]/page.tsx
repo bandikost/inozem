@@ -2,15 +2,16 @@ import { getProgramBySlug, hasUserProgram } from "@/lib/programm";
 import { getProfile } from "@/lib/getProfile";
 import ProgramSlider from "./Components/ProgramSlider";
 
-// Блоки обучения
 
 import { getProgramBlocks } from "@/lib/programs/structure";
 import Main from "./Blocks/Main";
 import LoadingLink from "@/components/Load/LoadingLink";
 import { ChevronRight } from "lucide-react";
 import { cookies } from "next/headers";
-import PayButton from "@/components/ui/Buttons/PayButton";
 import Study from "./Components/Study";
+import { getPromo } from "@/lib/promo";
+import ProgramPayment from "@/components/Prices/ProgramPayment";
+
 
 
 interface ProgramsPageProps { 
@@ -42,10 +43,9 @@ export default async function Page({ params }: ProgramsPageProps) {
   const cookieStore = await cookies() 
   const token = cookieStore.get("token")?.value 
   const program = await programPromise
-
   if (!program) return <div>Программа не найдена</div>
 
-  
+  const promo = await getPromo()
 
   if (Number(program.study) === 1) {
   return (
@@ -263,35 +263,29 @@ const blocks: ProgramSliderBlock[] = currentBlocks.map((block: any) => ({
           к обучению после подтверждения оплаты.
         </p>
 
-        <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-2 items-start pb-10">
-          <div>
-            <span className="block text-sm text-white/55">
-            Стоимость программы
-          </span>
+        <ProgramPayment programId={program.id}
+          price={program.price}
+        promos={promo
+          .filter(
+            (p): p is typeof p & {
+              promoname: string
+              procent: number
+            } =>
+              typeof p.promoname === "string" &&
+              p.promoname.trim() !== "" &&
+              p.procent !== null &&
+              Number(p.procent) > 0
+          )
+          .map(p => ({
+            promoname: p.promoname,
+            procent: Number(p.procent)
+          }))
+        }
+        />
 
-          <span className="mt-1 block text-4xl font-semibold tracking-tight">
-            {program.price} ₽
-          </span>
-          </div>
-          <div>
-             <span className="block text-sm text-white/55">
-            У вас есть промокод?
-          </span>
+      </div> 
 
-          <form className="mt-1 block text-4xl font-semibold tracking-tight">
-            <input className="border border-gray-300 w-full text-lg px-1 !text-white rounded" placeholder="Введите промокод" maxLength={18}/>
-            <button type="submit" className="text-lg border border-gray-300 w-full rounded hover:opacity-50 cursor-pointer">Применить</button>
-          </form>
-          </div>
-        </div>
-
-      </div>
-
-        <div className="grid grid-cols-2 gap-2">
-                <PayButton programId={program.id} />
-                <LoadingLink href="/bid" className="button-more-bulge">Подать заявку</LoadingLink>
-        </div>
-     
+     <LoadingLink href="/bid" className="button-more-bulge mt-4">Подать заявку</LoadingLink>
 
     </div>
 

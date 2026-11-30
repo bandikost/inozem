@@ -35,11 +35,8 @@ function makeToken(
 
 export async function POST(request: Request) {
   try {
-    // --------------------------------
-    // 1. Получаем данные запроса
-    // --------------------------------
 
-    const { programId, userId } = await request.json();
+    const { programId, userId, promoCode } = await request.json();
 
     if (!programId || !userId) {
       return NextResponse.json(
@@ -52,9 +49,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // --------------------------------
-    // 2. Получаем программу
-    // --------------------------------
+
 
     const program = await getProgramById(programId);
 
@@ -69,10 +64,49 @@ export async function POST(request: Request) {
       );
     }
 
-    // --------------------------------
-    // 3. Получаем email пользователя
-    // --------------------------------
 
+let discount = 0
+
+if (promoCode) {
+  const [promos] = await db.query(
+  `
+  SELECT promoname, procent
+  FROM promo
+  WHERE promoname = ?
+    AND (start_date IS NULL OR start_date <= CURDATE())
+    AND (end_date IS NULL OR end_date >= CURDATE())
+  LIMIT 1
+  `,
+  [promoCode.trim()]
+)
+
+  const promo = (promos as {
+    promoname: string
+    procent: number
+  }[])[0]
+
+  if (!promo) {
+    return NextResponse.json(
+      {
+        error: "Промокод недействителен или срок его действия истёк"
+      },
+      { status: 400 }
+    )
+  }
+
+  discount = Number(promo.procent)
+
+  if (discount <= 0 || discount > 100) {
+    return NextResponse.json(
+      { error: "Некорректная скидка промокода" },
+      { status: 400 }
+    )
+  }
+}
+
+const finalPrice = Math.round(
+  Number(program.price) * (1 - discount / 100)
+)
     const [users] = await db.query(
       `
       SELECT email
@@ -107,15 +141,9 @@ export async function POST(request: Request) {
       );
     }
 
-    // --------------------------------
-    // 4. Создаём OrderId
-    // --------------------------------
 
     const orderId = crypto.randomUUID();
 
-    // --------------------------------
-    // 5. Сохраняем платёж в БД
-    // --------------------------------
 
     await db.query(
       `
@@ -132,22 +160,12 @@ export async function POST(request: Request) {
         userId,
         programId,
         orderId,
-        Number(program.price),
+        finalPrice,
       ]
     );
 
-    // --------------------------------
-    // 6. Сумма для Tinkoff
-    // Tinkoff принимает копейки
-    // --------------------------------
-
-    const amount = Math.round(
-      Number(program.price) * 100
-    );
-
-    // --------------------------------
-    // 7. Формируем запрос Tinkoff
-    // --------------------------------
+ 
+    const amount = finalPrice * 100
 
     const body = {
       TerminalKey: process.env.TINKOFF_TERMINAL_KEY!,
@@ -178,9 +196,6 @@ export async function POST(request: Request) {
       },
     };
 
-    // --------------------------------
-    // 8. Создаём Token
-    // --------------------------------
 
     const token = makeToken(
       body,
@@ -199,9 +214,6 @@ export async function POST(request: Request) {
       amount,
     });
 
-    // --------------------------------
-    // 9. Отправляем запрос Tinkoff
-    // --------------------------------
 
     const res = await fetch(
       "https://securepay.tinkoff.ru/v2/Init",
@@ -219,9 +231,6 @@ export async function POST(request: Request) {
       }
     );
 
-    // --------------------------------
-    // 10. Получаем ответ Tinkoff
-    // --------------------------------
 
     const tinkoffResponse = await res.json();
 
@@ -230,11 +239,7 @@ export async function POST(request: Request) {
       tinkoffResponse
     );
 
-    // --------------------------------
-    // 11. Если платёж создан —
-    // сохраняем PaymentId
-    // --------------------------------
-
+  
     if (
       tinkoffResponse.Success &&
       tinkoffResponse.PaymentId
