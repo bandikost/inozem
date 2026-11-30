@@ -45,7 +45,7 @@ export default async function Page({ params }: ProgramsPageProps) {
 
   if (!program) return <div>Программа не найдена</div>
 
-  const finalPrice = Number(program.pice) - Number(10000)
+  
 
   if (Number(program.study) === 1) {
   return (
@@ -270,7 +270,7 @@ const blocks: ProgramSliderBlock[] = currentBlocks.map((block: any) => ({
           </span>
 
           <span className="mt-1 block text-4xl font-semibold tracking-tight">
-            {finalPrice} ₽
+            {program.price} ₽
           </span>
           </div>
           <div>
