@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { Nunito, Montserrat_Alternates } from "next/font/google";
+import { Montserrat_Alternates } from "next/font/google";
 import "./globals.css";
 import InitialLoader from "@/components/Load/InitialLoader";
 import NavigationDone from "@/components/ui/LazyLoad/NavigationProgress";
@@ -13,13 +13,6 @@ import ScrollToTop from "@/components/ScrollToTop";
 import { ToastProvider } from "@/components/ui/Toast/ToastProvider";
 import YandexMetrika from "@/components/analytics/yandex";
 
-
-const nunito = Nunito({
-  variable: "--font-sans",
-  subsets: ["latin", "cyrillic"],
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
-})
 
 const montserratAlt = Montserrat_Alternates({
   variable: "--font-montserrat-alt",
@@ -41,8 +34,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children } : Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru"  className={`${nunito.variable} ${montserratAlt.variable} antialiased`}>
-  <body className={`${nunito.variable} ${montserratAlt.variable} antialiased`}>
+    <html lang="ru"  className={`${montserratAlt.variable} antialiased`}>
+  <body className={` ${montserratAlt.variable} antialiased`}>
     <YandexMetrika />
     <ToastProvider>
     <NavigationDone />
