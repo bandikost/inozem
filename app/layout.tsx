@@ -45,7 +45,7 @@ export default function RootLayout({ children } : Readonly<{ children: React.Rea
     <RouteLoader />
     <Analytics />
     {children}
-    <Script src="https://smartcaptcha.yandexcloud.net/captcha.js" strategy="afterInteractive"/>
+   <Script src="https://smartcaptcha.yandexcloud.net/captcha.js" strategy="lazyOnload"/>
     <ScrollToTop />
     </ToastProvider>
   </body>

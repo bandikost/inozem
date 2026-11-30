@@ -30,7 +30,7 @@ export default function FormApplication({ user, programs }: Props) {
   const [snils, setSnils] = useState("")
   const [captcha, setCaptcha] = useState<string>("")
   const [notice, setNotice] = useState("")
-
+  
   const captchaId = useYandexCaptcha(setCaptcha)
   const handleSubmit = useSubmitWithCaptcha()
 
