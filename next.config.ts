@@ -1,9 +1,16 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    domains: ["storage.yandexcloud.net"]
-  }
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "storage.yandexcloud.net",
+        pathname: "/inozemstorage/**",
+      },
+    ],
+  },
 };
 
 export default nextConfig;

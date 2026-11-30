@@ -39,11 +39,13 @@ export default async function FirstBlock() {
    
       <div className="w-full max-w-[600px] aspect-square rounded-3xl overflow-hidden">
         <ImageWithSkeleton
-          src="https://storage.yandexcloud.net/inozemstorage/main/banner/1.jpg"
-          alt="Изображение академии"
-          wrapperClassName="w-full h-full"
-          aspect="1/1"
-        />
+  src="https://storage.yandexcloud.net/inozemstorage/main/banner/1.jpg"
+  alt="Изображение академии"
+  wrapperClassName="w-full h-full"
+  aspect="1/1"
+  sizes="(max-width: 1024px) calc(100vw - 32px), 600px"
+  priority
+/>
       </div>
    
 

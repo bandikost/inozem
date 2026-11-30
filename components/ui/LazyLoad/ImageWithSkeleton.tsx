@@ -1,3 +1,4 @@
+
 'use client'
 
 import Image from 'next/image'
@@ -9,6 +10,8 @@ interface ImageWithSkeletonProps {
   className?: string
   wrapperClassName?: string
   aspect?: string
+  sizes?: string
+  priority?: boolean
 }
 
 export default function ImageWithSkeleton({
@@ -17,9 +20,10 @@ export default function ImageWithSkeleton({
   className = '',
   wrapperClassName = '',
   aspect = '16/9',
+  sizes = '100vw',
+  priority = false,
 }: ImageWithSkeletonProps) {
   const [loaded, setLoaded] = useState(false)
-
 
   return (
     <div
@@ -33,11 +37,11 @@ export default function ImageWithSkeleton({
       <Image
         src={src}
         alt={alt}
-        width={700}
-        height={700}
-         unoptimized
+        fill
+        sizes={sizes}
+        priority={priority}
         onLoad={() => setLoaded(true)}
-        className={`w-full h-full object-cover transition-opacity duration-500 object-[center_10%]  ${
+        className={`object-cover object-[center_10%] transition-opacity duration-500 ${
           loaded ? 'opacity-100' : 'opacity-0'
         } ${className}`}
       />
