@@ -12,6 +12,7 @@ import { cookies } from "next/headers";
 import PayButton from "@/components/ui/Buttons/PayButton";
 import Study from "./Components/Study";
 
+
 interface ProgramsPageProps { 
    params: { slug: string } // типизируем что хотм получить slug из url
 }
@@ -43,6 +44,8 @@ export default async function Page({ params }: ProgramsPageProps) {
   const program = await programPromise
 
   if (!program) return <div>Программа не найдена</div>
+
+  const finalPrice = Number(program.pice) - Number(10000)
 
   if (Number(program.study) === 1) {
   return (
@@ -79,10 +82,6 @@ export default async function Page({ params }: ProgramsPageProps) {
 
     hasAccess = await hasUserProgram(user.id, program.id)
   }
-  
-  console.log("USER:", user);
-console.log("hasAccess:", hasAccess);
-console.log("superAdmin:", user?.superAdmin);
   
   const dates = program.dates?.split("\n").filter(Boolean) ?? []
   
@@ -264,14 +263,26 @@ const blocks: ProgramSliderBlock[] = currentBlocks.map((block: any) => ({
           к обучению после подтверждения оплаты.
         </p>
 
-        <div className="mt-7">
-          <span className="block text-sm text-white/55">
+        <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-2 items-start pb-10">
+          <div>
+            <span className="block text-sm text-white/55">
             Стоимость программы
           </span>
 
           <span className="mt-1 block text-4xl font-semibold tracking-tight">
-            {program.price} ₽
+            {finalPrice} ₽
           </span>
+          </div>
+          <div>
+             <span className="block text-sm text-white/55">
+            У вас есть промокод?
+          </span>
+
+          <form className="mt-1 block text-4xl font-semibold tracking-tight">
+            <input className="border border-gray-300 w-full text-lg px-1 !text-white rounded" placeholder="Введите промокод" maxLength={18}/>
+            <button type="submit" className="text-lg border border-gray-300 w-full rounded hover:opacity-50 cursor-pointer">Применить</button>
+          </form>
+          </div>
         </div>
 
       </div>

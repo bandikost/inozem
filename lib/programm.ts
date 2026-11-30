@@ -13,7 +13,7 @@ export interface ProgramRow extends RowDataPacket {
   isFavorite?: boolean
   study: boolean
   bannerName: string
-  price: string
+  price: number
   category: string
   created_at: string
   slug: string
