@@ -76,8 +76,9 @@ export default async function FirstBlock() {
               <ImageWithSkeleton
                 src={card.img}
                 alt={card.title}
-                wrapperClassName="w-14 h-14"
+                wrapperClassName="w-14 h-14 shrink-0"
                 aspect="1/1"
+                sizes="56px"
               />
            
 
