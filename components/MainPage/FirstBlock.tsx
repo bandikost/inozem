@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Image from "next/image";
 import ImageWithSkeleton from "../ui/LazyLoad/ImageWithSkeleton";
 import LoadingLink from "../Load/LoadingLink";
 
@@ -37,16 +37,17 @@ export default async function FirstBlock() {
   <div className="grid gap-8 grid-cols-1 justify-center items-center lg:grid-cols-[1.5fr_1.4fr]">
 
    
-      <div className="w-full max-w-[600px] aspect-square rounded-3xl overflow-hidden">
-        <ImageWithSkeleton
-  src="https://storage.yandexcloud.net/inozemstorage/main/banner/1.jpg"
-  alt="Изображение академии"
-  wrapperClassName="w-full h-full"
-  aspect="1/1"
-  sizes="(max-width: 1024px) calc(100vw - 32px), 600px"
-  priority
-/>
-      </div>
+      <div className="relative w-full max-w-[600px] aspect-square rounded-3xl overflow-hidden">
+  <Image
+    src="https://storage.yandexcloud.net/inozemstorage/main/banner/1.jpg"
+    alt="Изображение академии"
+    fill
+    sizes="(max-width: 1024px) calc(100vw - 32px), 600px"
+    priority
+    fetchPriority="high"
+    className="object-cover object-[center_10%]"
+  />
+</div>
    
 
     <div className="grid gap-3">
