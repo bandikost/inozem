@@ -5,11 +5,9 @@ import { HIGHER_SPECIALTIES, SECONDARY_SPECIALTIES } from "@/data/specialties";
 import { ProgramRow } from "@/lib/programm";
 import ProgrammCard from "./ProgrammCard";
 import PriceList from "./PriceList";
-import FormsAndActs from "./FormsAndActs";
 import { useLoadingStore } from "@/components/Load/loadingStore";
 import { delay } from "@/lib/delay";
 import SearchInput from "./Components/SearchInput";
-import Learn from "./Learn";
 
 
 export default function InputPrograms({ programs }: { programs: ProgramRow[] }) {
@@ -26,6 +24,22 @@ export default function InputPrograms({ programs }: { programs: ProgramRow[] }) 
 
     const show = useLoadingStore((s) => s.show)
     const hide = useLoadingStore((s) => s.hide)
+
+    const specialties = useMemo(() => {
+    switch (education) {
+        case "Высшее":
+            return HIGHER_SPECIALTIES;
+
+        case "Среднее":
+            return SECONDARY_SPECIALTIES;
+
+        case "Среднее общее":
+            return SECONDARY_SPECIALTIES;
+
+        default:
+            return SECONDARY_SPECIALTIES;
+    }
+}, [education]);
 
     const handleShowFilter = async () => {
         show()
@@ -49,16 +63,30 @@ const filteredPrograms = useMemo(() => {
     );
   }
 
-  if (education) {
-  filtered = filtered.filter((p) => {
-    const educations =
-      p.education
-        ?.split(",")
-        .map((e) => e.trim().toLowerCase())
-        .filter(Boolean) ?? [];
+if (education) {
+    filtered = filtered.filter((p) => {
+        const educations = p.education
+            ?.split(",")
+            .map((e) => e.trim().toLowerCase())
+            .filter(Boolean) ?? [];
 
-    return educations.includes(education.trim().toLowerCase());
-  });
+        const selected = education.trim().toLowerCase();
+
+        if (selected === "все виды образования") {
+            return true;
+        }
+
+        if (selected === "среднее общее") {
+            return educations.includes("среднее общее образование");
+        }
+
+        if (selected === "без мед.образования") {
+            return educations.includes("среднее общее образование") &&
+                   p.specialization?.toLowerCase().includes("без медицинского образования");
+        }
+
+        return educations.includes(selected);
+    });
 }
 
   if (category) {
@@ -87,7 +115,11 @@ const filteredPrograms = useMemo(() => {
                     .map((s) => s.trim().toLowerCase())
                     .filter(Boolean) ?? [];
 
-            return programSpecialties.includes("все специальности") || programSpecialties.includes(selectedSpecialty)
+            return (
+    programSpecialties.includes("все специальности") ||
+    programSpecialties.includes("все направления") ||
+    programSpecialties.includes(selectedSpecialty)
+);
             
         })
     }
@@ -259,7 +291,7 @@ return filtered
 
     <div className="space-y-2">
 
-        {["Среднее", "Высшее", "Без мед.образования"].map((item) => (
+        {["Высшее", "Среднее", "Среднее общее", "Без мед.образования", "Все виды образования", ].map((item) => (
 
             <label
                 key={item}
@@ -379,14 +411,8 @@ return filtered
             "
         >
 
-            {(education === "Высшее"
-                ? HIGHER_SPECIALTIES
-                : SECONDARY_SPECIALTIES
-            ).map((spec) => (
-                <option
-                    key={spec}
-                    value={spec}
-                >
+            {specialties.map((spec) => (
+                <option key={spec} value={spec}>
                     {spec}
                 </option>
             ))}

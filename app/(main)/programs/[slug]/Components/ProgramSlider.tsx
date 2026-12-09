@@ -74,7 +74,7 @@ export default function ProgramSlider({ blocks, name, suptitle }: ProgramSliderP
         </div>
       </div>
         
-      <div role="status" className="mt-6 flex items-start gap-4 rounded-2xl border border-amber-200 bg-amber-50/80 p-4 md:p-5">
+  {/*   <div role="status" className="mt-6 flex items-start gap-4 rounded-2xl border border-amber-200 bg-amber-50/80 p-4 md:p-5">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
           <TriangleAlert size={22} />
         </div>
@@ -93,7 +93,7 @@ export default function ProgramSlider({ blocks, name, suptitle }: ProgramSliderP
           </p>
         </div>
       </div>
-
+*/}  
 
       <div className="mt-6 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.07)]">
         <div className="border-b border-slate-100 bg-gradient-to-r from-purple-50/80 via-white to-white px-5 py-5 md:px-8 md:py-6">

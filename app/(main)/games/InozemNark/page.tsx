@@ -6,6 +6,7 @@ import { redirect } from "next/navigation"
 import { getLeaderboard, getAchievments } from "@/lib/games/games"
 import TabsWrapper from "./Components/TabsWrapper"
 
+
 export const dynamic = "force-dynamic";
 
 export const metadata = {
