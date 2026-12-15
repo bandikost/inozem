@@ -42,7 +42,7 @@ export default async function Page({ params }: PageProps) {
       icon: Target,
     },
     {
-      title: "Серии",
+      title: "Программы",
       text: departament.series,
       icon: BookOpen,
     },

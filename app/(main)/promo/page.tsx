@@ -1,6 +1,6 @@
 
 import LoadingLink from "@/components/Load/LoadingLink"
-import { getPromo } from "@/lib/promo"
+import { getPromoPage } from "@/lib/promo"
 import { ChevronRight, ArrowUpRight, CalendarDays, Tag } from "lucide-react"
 
 export const metadata = {
@@ -8,7 +8,7 @@ export const metadata = {
 }
 
 export default async function PromoPage() {
-  const promo = await getPromo()
+  const promo = await getPromoPage()
 
   return (
     <section className="min-h-screen">
@@ -29,7 +29,6 @@ export default async function PromoPage() {
         </span>
         </nav>
 
-        {/* Заголовок */}
         <div className="max-w-3xl mx-auto text-center mb-14">
           <span className="inline-flex items-center gap-2 rounded-full bg-prpl/10 px-4 py-2 text-sm font-medium text-prpl mb-5">
             <Tag size={15} />
@@ -46,21 +45,12 @@ export default async function PromoPage() {
           </p>
         </div>
 
-        {promo.length === 0 ? (
-          <div className="rounded-2xl border border-zinc-200 bg-white p-12 text-center">
-            <Tag size={32} className="mx-auto text-zinc-300 mb-4" />
-            <p className="text-zinc-500">
-              Акции временно недоступны
-            </p>
-          </div>
-        ) : (
+        
           <div className="grid grid-cols-1 tablet:grid-cols-2 gap-6">
             {promo.map((p) => (
-              <article
-                key={p.id}
-                className="group relative flex flex-col overflow-hidden rounded-3xl border border-zinc-200/80 bg-white p-7 md:p-9 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-zinc-200/60"
+              <article key={p.id} className="group relative flex flex-col overflow-hidden rounded-3xl border border-zinc-200/80 bg-white p-7 md:p-9 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-zinc-200/60"
               >
-                {/* Декоративный элемент */}
+              
                 <div className="absolute right-0 top-0 h-32 w-32 rounded-bl-full bg-prpl/[0.04] transition-all duration-300 group-hover:bg-prpl/[0.08]" />
 
                 <div className="relative flex items-center justify-between gap-3 mb-7">
@@ -116,7 +106,7 @@ export default async function PromoPage() {
               </article>
             ))}
           </div>
-        )}
+      
       </div>
     </section>
   )

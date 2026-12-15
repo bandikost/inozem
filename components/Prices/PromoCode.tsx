@@ -26,7 +26,7 @@ export default function PromoCode({ promos, price, onApply }: PromoCodeProps) {
 
     if (!promo) {
       onApply(null, price)
-      setMessage("Промокод не найден")
+      setMessage("Промокод не найден или сейчас недоступен")
       return
     }
 
@@ -55,7 +55,7 @@ export default function PromoCode({ promos, price, onApply }: PromoCodeProps) {
   </button>
 
 
-      {message && <p className="text-sm mt-2">{message}</p>}
+      {message && <p className="!text-md mt-2 text-red-400">{message}</p>}
     </form>
   )
 }
