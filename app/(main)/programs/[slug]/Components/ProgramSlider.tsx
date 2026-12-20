@@ -1,8 +1,8 @@
 'use client'
 
-import { ArrowLeft, ArrowRight, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useState } from 'react'
-import Comments from './Comments'
+
 
 interface ProgramSliderProps {
   blocks: {

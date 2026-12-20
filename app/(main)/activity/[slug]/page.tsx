@@ -449,7 +449,7 @@ const isActivityFinished = endDate
             );
           }
 
-          // Убираем HTML-обертки вокруг изображений
+      
           if (
             domNode instanceof Element &&
             ["p", "div"].includes(domNode.name) &&

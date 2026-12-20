@@ -1,3 +1,4 @@
+
 import CommentForm from "@/components/forms/CommentForm"
 import TokenCheck from "@/components/token/token"
 import { getComments } from "@/lib/comments"
@@ -10,42 +11,43 @@ interface CommentsProps {
 
 export default async function Comments({ programmId }: CommentsProps) {
   const comments = await getComments(programmId)
-  const token = await TokenCheck() 
+  const token = await TokenCheck()
   let user = null
-  if (token) user = await getProfile(token) 
+
+  if (token) user = await getProfile(token)
 
   return (
-    <section className="mt-12">
-      <div className="overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
+    <section className="mt-8 md:mt-12">
+      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.06)] md:rounded-[28px]">
 
-
-        <div className="border-b border-slate-100 px-5 py-6 md:px-8 md:py-7">
+        {/* Header */}
+        <div className="border-b border-slate-100 px-4 py-5 sm:px-5 md:px-8 md:py-7">
           <div className="flex flex-col gap-1">
-            <div className="flex items-center gap-3">
-              <h2 className="text-xl font-semibold tracking-tight text-slate-900 md:text-2xl">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <h2 className="text-lg font-semibold tracking-tight text-slate-900 sm:text-xl md:text-2xl">
                 Комментарии к программе
               </h2>
 
               {comments.length > 0 && (
-                <span className="rounded-full bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700">
+                <span className="shrink-0 rounded-full bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-700">
                   {comments.length}
                 </span>
               )}
             </div>
 
-            <p className="text-sm text-slate-500">
+            <p className="text-xs leading-relaxed text-slate-500 sm:text-sm">
               Поделитесь своим впечатлением об обучении
             </p>
           </div>
         </div>
 
-
-        <div className="border-b border-slate-100 bg-slate-50/50 px-5 py-6 md:px-8">
+        {/* Form */}
+        <div className="border-b border-slate-100 bg-slate-50/50 px-4 py-5 sm:px-5 md:px-8 md:py-6">
           <CommentForm programmId={programmId} />
         </div>
 
-
-        <div className="px-5 py-6 md:px-8 md:py-8">
+        {/* Comments */}
+        <div className="px-4 py-5 sm:px-5 md:px-8 md:py-8">
 
           {comments.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-10 text-center">
@@ -62,7 +64,7 @@ export default async function Comments({ programmId }: CommentsProps) {
               </p>
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-3 sm:space-y-4 md:space-y-6">
               {comments.map((c) => {
                 const fullName = [
                   c.last_name,
@@ -72,65 +74,63 @@ export default async function Comments({ programmId }: CommentsProps) {
                   .filter(Boolean)
                   .join(" ")
 
-                
-
                 return (
-                  <article key={c.id}  className="
-                    relative
-                    rounded-2xl
-                    border border-slate-200
-                    bg-white
-                    p-5
-                    pr-28
-                    transition
-                    hover:border-slate-300
-                    hover:shadow-sm
-                  ">
-                  {user?.isAdmin && (
-                    <button type="button"
-                      className="
-                        absolute
-                        right-0
-                        top-0
-                        rounded-2xl
-                        border border-slate-200
-                        bg-white
-                        px-3
-                        py-1.5
-                        text-sm
-                        font-medium
-                        text-slate-500
-                        transition
-                        hover:border-violet-200
-                        hover:bg-violet-50
-                        hover:text-violet-700
-                      "
-                    >
-                      Ответить 
-                    </button>
-                  )}
+                  <article
+                    key={c.id}
+                    className="
+                      relative rounded-xl border border-slate-200
+                      bg-white p-3.5 transition
+                      hover:border-slate-300 hover:shadow-sm
+                      sm:rounded-2xl sm:p-5
+                    "
+                  >
+                    <div className="flex items-start gap-3 sm:gap-4">
 
-  <div className="flex gap-4">
-    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-violet-100 text-violet-700">
-      <UserRound className="h-5 w-5" />
-    </div>
-    <div className="min-w-0 flex-1">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="font-semibold text-slate-900">
-          {fullName}
-        </span>
+                      {/* Avatar */}
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-100 text-violet-700 sm:h-11 sm:w-11">
+                        <UserRound className="h-4 w-4 sm:h-5 sm:w-5" />
+                      </div>
 
-        <time className="text-xs text-slate-400">
-          {c.comment_date} · {c.comment_time}
-        </time>
-      </div>
+                      {/* Content */}
+                      <div className="min-w-0 flex-1">
 
-      <p className="mt-2 whitespace-pre-wrap text-[15px] leading-7 text-slate-600">
-        {c.comment}
-      </p>
+                        {/* Name and date */}
+                        <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
+                          <span className="break-words text-sm font-semibold text-slate-900 sm:text-base">
+                            {fullName}
+                          </span>
 
-    </div>
-  </div>
+                          <time className="text-[11px] text-slate-400 sm:text-xs">
+                            {c.comment_date} · {c.comment_time}
+                          </time>
+                        </div>
+
+                        {/* Comment */}
+                        <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-600 sm:text-[15px] sm:leading-7">
+                          {c.comment}
+                        </p>
+
+                        {/* Admin action */}
+                        {user?.isAdmin && (
+                          <div className="mt-3 border-t border-slate-100 pt-2.5">
+                            <button
+                              type="button"
+                              className="
+                                rounded-lg border border-slate-200
+                                bg-white px-3 py-1.5 text-xs
+                                font-medium text-slate-500
+                                transition hover:border-violet-200
+                                hover:bg-violet-50 hover:text-violet-700
+                                sm:text-sm
+                              "
+                            >
+                              Ответить
+                            </button>
+                          </div>
+                        )}
+
+                      </div>
+                    </div>
                   </article>
                 )
               })}
