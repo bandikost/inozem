@@ -40,7 +40,7 @@ export default async function BlogPage() {
             <ChevronRight size={14} className="shrink-0" />
       
         <span className="min-w-0 flex-1 truncate text-zinc-800 opacity-70">
-          Новости
+          Блог
         </span>
       
       </nav>

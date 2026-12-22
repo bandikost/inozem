@@ -44,7 +44,7 @@ export default async function BlogPostPage({
             <ChevronRight size={14} className="shrink-0" />
 
             <LoadingLink href="/blog" className="shrink-0 hover:text-blue transition hover:underline">
-              Новости
+              Блог
             </LoadingLink>
 
              <ChevronRight size={14} className="shrink-0" />

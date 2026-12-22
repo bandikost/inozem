@@ -9,7 +9,6 @@ const Header = () => {
       bgColor: "#754883",
       textColor: "#fff",
       links: [
-      //  { label: "Блог", href: "/blog", ariaLabel: "Наш Блог" },
         { label: "Сведения об образовательной организации", href: "/about", ariaLabel: "Сведения об образовательной организации" },
         { label: "Структура академии", href: "/employees", ariaLabel: "Структура академии" },
         { label: "Кафедры", href: "/departaments", ariaLabel: "Кафедры" },
@@ -34,7 +33,8 @@ const Header = () => {
       bgColor: "#754883", 
       textColor: "#fff",
       links: [
-        { label: "Отзывы", href: "/feedbacks", ariaLabel: "Отзывы" },
+        { label: "Блог", href: "/blog", ariaLabel: "Наш Блог" },
+        { label: "Отзывы", href: "/feedbacks", ariaLabel: "Отзывы" }, 
         { label: "Контакты", href: "/contacts", ariaLabel: "Наши контакты" },
         { label: "Личный кабинет", href: "/profile", ariaLabel: "Личный кабинет пользователя" },
       ]
