@@ -264,6 +264,7 @@ const blocks: ProgramSliderBlock[] = currentBlocks.map((block: any) => ({
         </p>
 
         <ProgramPayment programId={program.id}
+        time={program.time}
           price={program.price}
         promos={promo
           .filter(

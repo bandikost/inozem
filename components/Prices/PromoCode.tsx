@@ -10,10 +10,11 @@ type Promo = {
 interface PromoCodeProps {
   promos: Promo[]
   price: number
+  time: number
   onApply: (promo: Promo | null, finalPrice: number) => void
 }
 
-export default function PromoCode({ promos, price, onApply }: PromoCodeProps) {
+export default function PromoCode({ promos, price, time, onApply }: PromoCodeProps) {
   const [promoCode, setPromoCode] = useState("")
   const [message, setMessage] = useState("")
 
@@ -27,6 +28,12 @@ export default function PromoCode({ promos, price, onApply }: PromoCodeProps) {
     if (!promo) {
       onApply(null, price)
       setMessage("Промокод не найден или сейчас недоступен")
+      return
+    }
+
+    if (time > 256) {
+      onApply(null, price)
+      setMessage("Промокод не предназначен для этой программы")
       return
     }
 

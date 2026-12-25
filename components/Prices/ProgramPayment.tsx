@@ -14,12 +14,14 @@ type Promo = {
 interface Props {
   programId: number
   price: number
+  time: number
   promos: Promo[]
 }
 
 export default function ProgramPayment({
   programId,
   price,
+  time,
   promos
 }: Props) {
   const [finalPrice, setFinalPrice] = useState(price)
@@ -68,6 +70,7 @@ export default function ProgramPayment({
           <PromoCode
             promos={promos}
             price={price}
+            time={time}
             onApply={(promo, newPrice) => {
               setPromoCode(promo?.promoname ?? null)
               setFinalPrice(newPrice)

@@ -32,8 +32,8 @@ const EDUCATION_OPTIONS = [
 
 const HOURS_OPTIONS = [
     "1176", "576", "528", "504",
-    "144", "72", "36",
-    "30", "24", "18",
+    "256", "252", "144", "72", "54", "36",
+    "30", "24", "18", "16"
 ];
 
 const TABS: { id: ActiveTab; label: string }[] = [
@@ -323,11 +323,8 @@ export default function InputPrograms({
             </div>
 
 
-            {/* CONTENT */}
-
             <div className="mt-8 flex flex-col items-start gap-8 xl:flex-row">
 
-                {/* MOBILE FILTER BUTTON */}
 
                 <button
                     type="button"

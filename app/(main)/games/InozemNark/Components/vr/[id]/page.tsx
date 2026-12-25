@@ -99,7 +99,7 @@ setInitialItems(createInitialItems(names));
         <div className="mx-auto max-w-3xl rounded-xl border border-red-200 bg-red-50 p-6 text-red-700">
           {error || "Модуль не найден"}
           <div className="mt-5">
-            <Link href="/vr" className="font-semibold underline">
+            <Link href="/games/InozemNark" className="font-semibold underline">
               Вернуться к списку модулей
             </Link>
           </div>
