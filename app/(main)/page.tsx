@@ -1,11 +1,7 @@
-export const revalidate = 3600
-
 import Activity from "@/components/MainPage/Activity";
 import Advantages from "@/components/MainPage/Advantages";
 import FirstBlock from "@/components/MainPage/FirstBlock";
-import Mik from "@/components/MainPage/Mik";
 import NotifyPage from "@/components/MainPage/Notify";
-import Programms from "@/components/MainPage/Programms";
 import SecondBlock from "@/components/MainPage/SecondBlock";
 import ThirdBlock from "@/components/MainPage/ThridBlock";
 

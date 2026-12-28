@@ -39,7 +39,7 @@ export default async function FirstBlock() {
    
       <div className="relative w-full max-w-[600px] aspect-square rounded-3xl overflow-hidden">
   <Image
-    src="https://storage.yandexcloud.net/inozemstorage/main/banner/1.jpg"
+    src="https://storage.yandexcloud.net/inozemstorage/main/banner/%D1%81%20%D0%BD%D0%BE%D0%B2%D1%8B%D0%BC%20%D0%B3%D0%BE%D0%B4%D0%BE%D0%BC%20%D0%B8%20%D1%80%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%BE%D0%BC.jpg"
     alt="Изображение академии"
     fill
     sizes="(max-width: 1024px) calc(100vw - 32px), 600px"
