@@ -22,7 +22,7 @@ export const learning = [
     ]},
     {id: 3, title: "Прейскурант", 
         links: [
-        {name: "Прейскурант на 2027 год", url: "https://storage.yandexcloud.net/inozemstorage/docs/Acts%26Price/2027/42-%D0%90%D0%9E_26%20%D0%9E%20%D0%B2%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%B2%20%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B5%20%D0%9A%D0%A2%D0%9F%202027.pdf" },
+        {name: "Прейскурант на 2027 год", url: "https://storage.yandexcloud.net/inozemstorage/docs/Acts%26Price/2027/42-%D0%90%D0%9E_26%20%D0%9E%20%D0%B2%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%B2%20%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B5%20%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82%D0%B0%20%D0%BD%D0%B0%20%202027%20%D0%B3..docx" },
         {name: "Прейскурант на 2026 год", url: "https://storage.yandexcloud.net/inozemstorage/docs/Acts%26Price/21-%D0%90%D0%9E-26_%D0%9F%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%20%D0%9F%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D1%83%D1%80%D0%B0%D0%BD%D1%82_31_01_2026.pdf" },
 
         ]
